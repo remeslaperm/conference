@@ -1,4 +1,5 @@
-/* Цвета и шрифты — те же, что на «Карте промыслов и ремесел Пермского края» */
+/* Фон и шрифты — как на «Карте промыслов и ремесел Пермского края»,
+   акцентные цвета — из логотипа совещания */
 :root {
   --color-bg: #efe8d8;
   --color-surface: #f7f2e6;
@@ -7,8 +8,9 @@
   --color-ink: #2c281f;
   --color-ink-soft: #4a4436;
   --color-muted: #7a7157;
-  --color-accent: #6b6231;
-  --color-accent-hover: #575027;
+  --color-accent: #406857;
+  --color-accent-hover: #33554a;
+  --color-accent-2: #987a78;
 
   --font-display: Georgia, 'Times New Roman', serif;
   --font-body: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
@@ -59,6 +61,21 @@ a {
   min-height: 64px;
 }
 
+.header__brand {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  min-width: 0;
+  color: var(--color-ink);
+  text-decoration: none;
+}
+
+.header__mark {
+  flex: none;
+  width: 40px;
+  height: 40px;
+}
+
 .header__logo {
   font-family: var(--font-display);
   font-size: 1.1rem;
@@ -86,6 +103,18 @@ a {
 .hero {
   padding: clamp(3.5rem, 9vw, 7rem) 0 clamp(3rem, 7vw, 5.5rem);
   border-bottom: 1px solid var(--color-border);
+}
+
+.hero__inner {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 3rem;
+}
+
+.hero__logo {
+  width: clamp(200px, 25vw, 300px);
+  height: auto;
 }
 
 .hero__eyebrow {
@@ -231,6 +260,21 @@ a {
   transform: translateX(4px);
 }
 
+/* Документ, которого ещё нет */
+.doc--soon {
+  color: var(--color-muted);
+}
+
+.doc--soon:hover {
+  background: none;
+}
+
+.doc__soon {
+  flex: none;
+  font-size: 0.8rem;
+  color: var(--color-accent-2);
+}
+
 /* ---------- Регистрация ---------- */
 .registration {
   display: flex;
@@ -248,6 +292,31 @@ a {
   max-width: 46ch;
   margin: 0;
   color: var(--color-ink-soft);
+}
+
+/* ---------- Контакты ---------- */
+.contacts {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 1.5rem 3rem;
+  margin: 0;
+}
+
+.contacts__item dt {
+  margin-bottom: 0.4rem;
+  font-size: 0.85rem;
+  color: var(--color-muted);
+}
+
+.contacts__item dd {
+  margin: 0;
+  font-size: 1.05rem;
+  line-height: 1.55;
+}
+
+.contacts__item a {
+  color: var(--color-accent);
+  text-underline-offset: 3px;
 }
 
 /* ---------- Организатор и логотипы ---------- */
@@ -282,16 +351,28 @@ a {
   display: flex;
   align-items: center;
   justify-content: center;
-  min-height: 120px;
-  padding: 1rem;
-  background: var(--color-surface);
+  min-height: 150px;
+  padding: 1.25rem;
+  background: var(--color-bg);
   border: 1px solid var(--color-border);
 }
 
 .partner img {
   max-width: 100%;
-  max-height: 90px;
   object-fit: contain;
+}
+
+/* Высоты подобраны так, чтобы логотипы разной формы смотрелись одного «веса» */
+.partner__logo--wide {
+  height: 58px;
+}
+
+.partner__logo--mid {
+  height: 92px;
+}
+
+.partner__logo--round {
+  height: 104px;
 }
 
 /* ---------- Подвал ---------- */
@@ -309,9 +390,25 @@ a {
 }
 
 /* ---------- Телефоны ---------- */
-@media (max-width: 640px) {
+@media (max-width: 860px) {
   .header__nav {
     display: none;
+  }
+}
+
+@media (max-width: 640px) {
+  .hero__inner {
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+  }
+
+  .hero__logo {
+    order: -1;
+    width: 150px;
+  }
+
+  .header__logo {
+    font-size: 0.95rem;
   }
 
   .hero__actions .btn,

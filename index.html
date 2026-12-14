@@ -8,42 +8,40 @@
     <meta name="description" content="XXIV Уральское археологическое совещание «Археология Урала на пути междисциплинарных исследований в XXI веке», г. Пермь, 2028" />
     <link rel="icon" type="image/svg+xml" href="favicon.svg" />
     <link rel="stylesheet" href="style.css" />
-    <script>
-      // Убирает место под логотип, если файла нет, и весь ряд, если не осталось ни одного логотипа
-      function hideLogo(img) {
-        var row = img.closest('.partners');
-        img.parentElement.remove();
-        if (!row.querySelector('.partner')) row.remove();
-      }
-    </script>
   </head>
   <body>
     <!-- Шапка -->
     <header class="header">
       <div class="container header__inner">
-        <span class="header__logo">XXIV Уральское археологическое совещание</span>
+        <a class="header__brand" href="#top">
+          <img class="header__mark" src="images/logo-mark.svg" alt="" width="40" height="40" />
+          <span class="header__logo">XXIV Уральское археологическое совещание</span>
+        </a>
         <nav class="header__nav" aria-label="Разделы">
           <a href="#documents">Документы</a>
           <a href="#registration">Регистрация</a>
+          <a href="#contacts">Контакты</a>
           <a href="#partners">Организаторы</a>
         </nav>
       </div>
     </header>
 
-    <main>
+    <main id="top">
       <!-- Первый экран -->
       <section class="hero">
-        <div class="container">
-          <p class="hero__eyebrow">г. Пермь · 2028</p>
-          <h1 class="hero__title">XXIV Уральское археологическое совещание</h1>
-          <p class="hero__theme">
-            «Археология Урала на пути междисциплинарных исследований в XXI веке»
-          </p>
-          <div class="hero__actions">
-            <!-- Ссылку на форму регистрации вставить в href -->
-            <a class="btn btn--primary" href="#">Регистрация участников с докладом</a>
-            <a class="btn" href="#documents">Документы совещания</a>
+        <div class="container hero__inner">
+          <div class="hero__text">
+            <p class="hero__eyebrow">г. Пермь · 2028</p>
+            <h1 class="hero__title">XXIV Уральское археологическое совещание</h1>
+            <p class="hero__theme">
+              «Археология Урала на пути междисциплинарных исследований в XXI веке»
+            </p>
+            <div class="hero__actions">
+              <a class="btn btn--primary" href="https://forms.yandex.ru/cloud/6b1f978d97a377ba6605f65b/" target="_blank" rel="noopener">Регистрация участников с докладом</a>
+              <a class="btn" href="#documents">Документы совещания</a>
+            </div>
           </div>
+          <img class="hero__logo" src="images/logo-mark.svg" alt="Логотип XXIV Уральского археологического совещания" />
         </div>
       </section>
 
@@ -51,42 +49,45 @@
       <section class="section" id="documents">
         <div class="container">
           <h2 class="section__title">Документы совещания</h2>
-          <!-- Ссылки на документы вставить в href -->
+          <!--
+            Готовый документ — ссылка <a class="doc" href="docs/имя-файла.pdf" target="_blank">.
+            Документ, которого ещё нет, — <div class="doc doc--soon"> с пометкой «скоро».
+          -->
           <ul class="docs">
             <li>
-              <a class="doc" href="#">
+              <div class="doc doc--soon">
                 <span class="doc__num">01</span>
                 <span class="doc__label">Информационное письмо</span>
-                <span class="doc__arrow" aria-hidden="true">→</span>
-              </a>
+                <span class="doc__soon">скоро</span>
+              </div>
             </li>
             <li>
-              <a class="doc" href="#">
+              <div class="doc doc--soon">
                 <span class="doc__num">02</span>
                 <span class="doc__label">Требования к публикации и контакты для отправки статей</span>
-                <span class="doc__arrow" aria-hidden="true">→</span>
-              </a>
+                <span class="doc__soon">скоро</span>
+              </div>
             </li>
             <li>
-              <a class="doc" href="#">
+              <div class="doc doc--soon">
                 <span class="doc__num">03</span>
                 <span class="doc__label">Мероприятия совещания по дням</span>
-                <span class="doc__arrow" aria-hidden="true">→</span>
-              </a>
+                <span class="doc__soon">скоро</span>
+              </div>
             </li>
             <li>
-              <a class="doc" href="#">
+              <a class="doc" href="#contacts">
                 <span class="doc__num">04</span>
                 <span class="doc__label">Контакты организаторов совещания</span>
                 <span class="doc__arrow" aria-hidden="true">→</span>
               </a>
             </li>
             <li>
-              <a class="doc" href="#">
+              <div class="doc doc--soon">
                 <span class="doc__num">05</span>
                 <span class="doc__label">Программа совещания</span>
-                <span class="doc__arrow" aria-hidden="true">→</span>
-              </a>
+                <span class="doc__soon">скоро</span>
+              </div>
             </li>
           </ul>
         </div>
@@ -101,32 +102,45 @@
               Для участия в совещании с докладом заполните форму регистрации.
             </p>
           </div>
-          <!-- Ссылку на форму регистрации вставить в href -->
-          <a class="btn btn--primary btn--large" href="#">Регистрация участников с докладом</a>
+          <a class="btn btn--primary btn--large" href="https://forms.yandex.ru/cloud/6b1f978d97a377ba6605f65b/" target="_blank" rel="noopener">Регистрация участников с докладом</a>
         </div>
       </section>
 
-      <!-- Организаторы и партнёры -->
-      <section class="section" id="partners">
+      <!-- Контакты -->
+      <section class="section" id="contacts">
+        <div class="container">
+          <h2 class="section__title">Контакты организаторов</h2>
+          <dl class="contacts">
+            <div class="contacts__item">
+              <dt>Адрес Оргкомитета совещания</dt>
+              <dd>
+                614000, г. Пермь, ул. Сибирская, 24, ауд. 19,<br />
+                Научный отдел Пермского государственного гуманитарно-педагогического университета
+              </dd>
+            </div>
+            <div class="contacts__item">
+              <dt>Электронная почта Оргкомитета</dt>
+              <dd><a href="mailto:UAS_XXIV@pspu.ru">UAS_XXIV@pspu.ru</a></dd>
+            </div>
+          </dl>
+        </div>
+      </section>
+
+      <!-- Организаторы -->
+      <section class="section section--surface" id="partners">
         <div class="container">
           <h2 class="section__title">Организаторы</h2>
           <ul class="organizers">
             <li>Пермский государственный гуманитарно-педагогический университет</li>
-            <li>Пермский федеральный исследовательский центр УрО РАН</li>
+            <li>Институт гуманитарных исследований УрО РАН</li>
             <li>Пермский государственный национальный исследовательский университет</li>
           </ul>
 
-          <!--
-            Логотипы организаторов. Положите файлы в папку images/ с такими именами:
-              images/pspu.png    — ПГГПУ
-              images/permsc.png  — ПФИЦ УрО РАН
-              images/psu.png     — ПГНИУ
-            Подойдут .png с прозрачным фоном. Если файла нет, его место на странице не показывается.
-          -->
           <div class="partners">
-            <div class="partner"><img src="images/pspu.png" alt="Пермский государственный гуманитарно-педагогический университет" onerror="hideLogo(this)" /></div>
-            <div class="partner"><img src="images/permsc.png" alt="Пермский федеральный исследовательский центр УрО РАН" onerror="hideLogo(this)" /></div>
-            <div class="partner"><img src="images/psu.png" alt="Пермский государственный национальный исследовательский университет" onerror="hideLogo(this)" /></div>
+            <div class="partner"><img class="partner__logo--wide" src="images/pspu.png" alt="Пермский государственный гуманитарно-педагогический университет" /></div>
+            <div class="partner"><img class="partner__logo--mid" src="images/igi.png" alt="Институт гуманитарных исследований УрО РАН" /></div>
+            <div class="partner"><img class="partner__logo--round" src="images/psu.png" alt="Пермский государственный национальный исследовательский университет" /></div>
+          </div>
         </div>
       </section>
     </main>
