@@ -435,3 +435,89 @@ a {
   border-left: none;
   margin-left: 0;
 }
+
+/* Документы совещания */
+
+.docs .doc {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.5rem;
+  padding: 1.2rem 0.5rem;
+  text-decoration: none;
+  transition: background-color 0.2s ease;
+}
+
+.doc__info {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  min-width: 0;
+}
+
+.doc__format {
+  font-size: 0.8rem;
+  opacity: 0.65;
+}
+
+.doc__action {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  min-width: 120px;
+  padding: 0.6rem 0.85rem;
+  border: 1px solid var(--color-accent);
+  border-radius: 3px;
+  color: var(--color-accent);
+  font-size: 0.85rem;
+  font-weight: 500;
+  white-space: nowrap;
+  flex-shrink: 0;
+  transition: background-color 0.2s ease,
+              color 0.2s ease;
+}
+
+.doc__action svg {
+  width: 18px;
+  height: 18px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.docs .doc:hover .doc__action,
+.docs .doc:focus-visible .doc__action {
+  background-color: var(--color-accent);
+  color: #fff;
+}
+
+.docs .doc:hover {
+  background-color: rgba(0, 0, 0, 0.025);
+}
+
+/* Мобильная адаптация */
+
+@media (max-width: 600px) {
+  .docs .doc {
+    gap: 0.75rem;
+    padding: 1rem 0.5rem;
+  }
+
+  .doc__action {
+    min-width: auto;
+    padding: 0.5rem 0.65rem;
+    font-size: 0.75rem;
+  }
+
+  .doc__action svg {
+    width: 16px;
+    height: 16px;
+  }
+
+  .doc__format {
+    font-size: 0.7rem;
+  }
+}
